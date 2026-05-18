@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vulkano Café - Premium Coffee Experience</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&amp;family=Lato:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #f5f1ed;
+      color: #2c2c2c;
+    }
+
+    .vulkano-wrapper {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      background: #ffffff;
+      color: #5d4037;
+    }
+
+    /* Navegación */
+    nav {
+      background: #511a00;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      color: #5d4037;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #f3e5e1;
+      letter-spacing: 0.5px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #f1e8e6;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links a:hover {
+      color: #8d6b63;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url("https://raw.githubusercontent.com/celes-180/imagenes_vulk/refs/heads/main/1000031902.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 8rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  
+    font-weight: 1000;
+    color: white; 
+
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -5%;
+      width: 900px;
+      height: 900px;
+      background: radial-gradient(circle, rgba(141, 107, 99, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: #641301;
+      color: #fff;
+      padding: 1rem 2.5rem;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .cta-button:hover {
+      background: #6d5551;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Secciones */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-dark {
+      background: #460000;
+      color: #ffffff;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 3rem;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.5px;
+    }
+
+    .section-dark .section-title {
+      color: #f4f4f4;
+    }
+
+    /* Tarjetas de Producto */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-card {
+      background: #795701;
+      border-radius: 0;
+      padding: 2.5rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: none;
+      box-shadow: 0 4px 12px rgba(2, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .product-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: #8d6b63;
+      transition: width 0.4s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 32px rgba(237, 232, 232, 0.12);
+    }
+
+    .product-card:hover::after {
+      width: 100%;
+    }
+.product-icon{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-icon img{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid #4d2100;
+    border-radius: 0;
+}
+    .product-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+      color: #ffffff;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .product-card p {
+      color: #f4f4f4;
+      line-height: 1.7;
+      margin-bottom: 0;
+      font-weight: 400;
+    }
+
+    /* Flip Cards */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+   .flip-card{
+    width: 280px;
+    height: 280px;
+    perspective: 1000px;
+    margin: auto;
+    border-radius: 50%;
+    border:4px solid #e3ab46;
+}
+
+.flip-card-inner{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+    border-radius: 50%;
+    
+}
+
+.flip-card:hover .flip-card-inner{
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 25px;
+
+    border-radius: 50%;
+    overflow: hidden;
+   
+}
+
+/* FRENTE */
+.flip-card-front{
+    background: #f5f5f5;
+    color: #000000;
+}
+
+/* ATRÁS */
+.flip-card-back{
+    background: #5a2400;
+    color: #f5f5f5;
+    transform: rotateY(180deg);
+}
+
+/* IMAGEN */
+.flip-card-front-icon{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.flip-card-front-icon img{
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #efb810;
+}
+
+/* TITULO */
+.flip-card-front-title{
+      font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+
+    width: 70%;
+    text-align: center;
+    line-height: 1.2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+/* TEXTO ATRÁS */
+.flip-card-back-title{
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.flip-card-back-text{
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #fffafa;
+    max-width: 220px;
+}
+
+    /* Sección Acerca de */
+   .about-section { 
+    background: #fff;
+    padding: 6rem 2rem;
+   } 
+   .about-content { 
+    max-width: 1000px; 
+    margin: 0 auto; 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 4rem; 
+    align-items: start; 
+  } 
+    .about-text h3 { 
+      font-size: 1.6rem; 
+      margin-bottom: 1.5rem; 
+      color: #5d4037; 
+      font-family: 'Playfair Display', serif; 
+      font-weight: 700; 
+      text-align: center;
+    } 
+    .about-text p { 
+      color: #555; 
+      line-height: 1.8; 
+      margin-bottom: 1.5rem; 
+      font-weight: 300; 
+      text-align: justify;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      background: #804408;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 0;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      color: #fef2ef;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .stat-label {
+      color: #f1eeee;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .carousel-container {
+      position: relative;
+      height: 400px;
+      background: linear-gradient(135deg, #8d6b63 0%, #5d4037 100%);
+      border-radius: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: start;
+      justify-content: center;
+
+      margin-top: 150px;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #fff;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .carousel-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .carousel-dot.active {
+      background: #fff;
+      transform: scale(1.3);
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.3);
+      color: #fff;
+      border: none;
+      padding: 15px 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      z-index: 10;
+    }
+
+    .carousel-arrow:hover {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .carousel-arrow.prev {
+      left: 15px;
+    }
+
+    .carousel-arrow.next {
+      right: 15px;
+    }
+
+    /* Sección de Valores */
+    .values-section {
+      background: #874401;
+      padding: 6rem 2rem;
+      color: #ffffff;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .value-card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+      position: relative;
+      width: 100%;
+      height: 280px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .value-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .value-card:hover .value-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .value-card-front, .value-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      border-radius: 0;
+    }
+
+    .value-card-front {
+      background: #fff;
+    }
+
+    .value-card-back {
+      background: #dc9966;
+      color: #fff;
+      transform: rotateY(180deg);
+    }
+
+    .value-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+.value-icon img{
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 0;
+    margin-bottom: 1rem;
+    border: 4px solid #e3ab46;
+}
+
+    .value-card h4 {
+      font-size: 1.2rem;
+      color: #000000;
+      margin-bottom: 0.8rem;
+      font-weight: 900;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .value-card p {
+      color: #000000;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    /* Newsletter */
+    .newsletter-section{
+    background: #2c2c2c;
+    padding: 6rem 2rem;
+    text-align: center;
+}
+
+/* CONTENIDO */
+.newsletter-content{
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* TITULO */
+.newsletter-section h2{
+    color: #e8ddd9;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+/* TEXTO */
+.newsletter-section p{
+    color: #bbb;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* FORMULARIO */
+.newsletter-form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+
+    flex-wrap: wrap;
+}
+
+/* INPUT */
+.newsletter-form input{
+    flex: 1;
+    min-width: 280px;
+
+    padding: 1rem 1.2rem;
+
+    border: 2px solid transparent;
+    outline: none;
+
+    background: #fff;
+    color: #333;
+
+    font-size: 1rem;
+
+    transition: 0.3s;
+}
+
+/* EFECTO INPUT */
+.newsletter-form input:focus{
+    border-color: #8d6b63;
+    box-shadow: 0 0 10px rgba(141,107,99,0.4);
+}
+
+/* BOTON */
+.newsletter-form button{
+    background: #8d6b63;
+    color: #fff;
+
+    border: none;
+
+    padding: 1rem 2.2rem;
+
+    cursor: pointer;
+
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    font-size: 0.95rem;
+
+    transition: all 0.3s;
+}
+
+/* HOVER */
+.newsletter-form button:hover{
+    background: #6d5551;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+    /* Footer */
+    footer {
+      background: #1a1a1a;
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+      border-top: 1px solid #333;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h5 {
+      color: #e8ddd9;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .footer-section p, .footer-section a {
+      color: #888;
+      font-size: 0.85rem;
+      line-height: 1.8;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #8d6b63;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding-top: 2rem;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1.5rem;
+        font-size: 0.85rem;
+      }
+
+      .hero {
+        padding: 5rem 2rem;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flip-card {
+        height: 250px;
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="vulkano-wrapper">
+   <!-- Navegación -->
+   <nav>
+    <div class="logo">
+     VULKANO
+    </div>
+    <ul class="nav-links">
+     <li><a onclick="smoothScroll('inicio')">Inicio</a></li>
+     <li><a onclick="smoothScroll('productos')">Productos</a></li>
+     <li><a onclick="smoothScroll('caracteres')">Características</a></li>
+     <li><a onclick="smoothScroll('contacto')">Contacto</a></li>
+    </ul>
+   </nav><!-- Hero Section -->
+   <section class="hero" id="inicio">
+    <div class="hero-content">
+     <h1>VULKANO</h1>
+     <p id="hero-subtitle">La Pasión del Café en Cada Taza</p><button class="cta-button" id="cta-text" onclick="smoothScroll('productos')">Descubre Nuestros Productos</button>
+    </div>
+   </section><!-- Productos -->
+   <section class="section" id="productos">
+    <h2 class="section-title" id="products-title">Nuestros Productos Premium</h2>
+    <div class="products-grid">
+     <div class="product-card">
+      <div class="product-icon">
+       <img src="https://raw.githubusercontent.com/celes-180/imagenes_vulk/refs/heads/main/1000032018.jpg" alt="">
+      </div>
+      <h3>Espresso Puro</h3>
+      <p>Granos seleccionados y tostados a la perfección para un sabor intenso y auténtico en cada sorbo.</p>
+     </div>
+     <div class="product-card">
+      <div class="product-icon">
+        <img src="https://raw.githubusercontent.com/celes-180/imagenes_vulk/refs/heads/main/1000032003.jpg" alt="">
+      </div>
+      <h3>Café de Origen Único</h3>
+      <p>Seleccionamos los mejores granos de regiones específicas para ofrecerte un café con carácter único.</p>
+     </div>
+     <div class="product-card">
+      <div class="product-icon">
+        <img src="https://cdn.shopify.com/s/files/1/0508/9673/2351/files/caffe-in-grani_480x480.jpg?v=1658238314" alt="">
+      </div>
+      <h3>Café Molido Fresco</h3>
+      <p>Molienda artesanal que preserva todo el aroma y sabor natural de nuestros granos premium.</p>
+     </div>
+    </div>
+   </section><!-- Características -->
+   <section class="section section-dark" id="caracteres">
+    <h2 class="section-title">Por Qué Elegir Vulkano</h2>
+    <div class="features">
+     <div class="flip-card">
+      <div class="flip-card-inner">
+       <div class="flip-card-front">
+        <div>
+         <div class="flip-card-front-icon">
+           <img src="https://raw.githubusercontent.com/celes-180/imagenes_vulk/refs/heads/main/1000032024.jpg" alt="">
+         </div>
+         <div class="flip-card-front-title">
+          Calidad Premium
+         </div>
+        </div>
+       </div>
+       <div class="flip-card-back">
+        <div>
+         <div class="flip-card-back-title">
+          Calidad Premium
+         </div>
+         <div class="flip-card-back-text">
+          Selección rigurosa de los mejores granos de café del mundo para garantizar excelencia en cada taza.
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="flip-card">
+      <div class="flip-card-inner">
+       <div class="flip-card-front">
+        <div>
+         <div class="flip-card-front-icon">
+           <img src="https://raw.githubusercontent.com/celes-180/imagenes_vulk/refs/heads/main/1000032001.jpg" alt="">
+         </div>
+         <div class="flip-card-front-title">
+          Sostenibilidad
+         </div>
+        </div>
+       </div>
+       <div class="flip-card-back">
+        <div>
+         <div class="flip-card-back-title">
+          Sostenibilidad
+         </div>
+         <div class="flip-card-back-text">
+          Comprometidos con prácticas ecológicas y el respeto a las comunidades cafetaleras en todo el mundo.
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="flip-card">
+      <div class="flip-card-inner">
+       <div class="flip-card-front">
+        <div>
+         <div class="flip-card-front-icon">
+           <img src="https://www.coffeesapiens.org/wp-content/uploads/2025/10/091c4393.jpg" alt="">
+         </div>
+         <div class="flip-card-front-title">
+          Frescura Garantizada
+         </div>
+        </div>
+       </div>
+       <div class="flip-card-back">
+        <div>
+         <div class="flip-card-back-title">
+          Frescura Garantizada
+         </div>
+         <div class="flip-card-back-text">
+          Tostado artesanal y molienda a demanda para máxima frescura en cada lote que entregas.
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="flip-card">
+      <div class="flip-card-inner">
+       <div class="flip-card-front">
+        <div>
+         <div class="flip-card-front-icon">
+           <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvjS8PT6B6bzgBtrXsMVHYLtVO67WK57w-VQ&s" alt="Pasión por el Café">
+         </div>
+         <div class="flip-card-front-title">
+          Pasión por el Café
+         </div>
+        </div>
+       </div>
+       <div class="flip-card-back">
+        <div>
+         <div class="flip-card-back-title">
+          Pasión por el Café
+         </div>
+         <div class="flip-card-back-text">
+          Cada taza refleja nuestro compromiso con la excelencia y la dedicación al oficio cafetero.
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Acerca de -->
+   <section class="about-section">
+    <div class="about-content">
+     <div class="about-text">
+      <h3>Nuestra Historia</h3>
+      <p>La iniciativa de VulKano Café surgió en agosto de 2025, cuando un grupo de ocho estudiantes de 5to grado de la Carrera de Perito Contador en el Colegio Italiano de Guatemala que unidos por su pasión por el emprendimiento y el deseo de contribuir al desarrollo económico de su país, se enfrentaron al reto de iniciar un proyecto empresarial como parte de su curso de Organización de Empresas, mientras analizaban diferentes sectores económicos del país, el grupo se inclinó por el sector cafetalero, reconociendo su relevancia histórica, social y económica para Guatemala.</p>
+      <p>El nombre "Vulkano Café" fue elegido como homenaje a los volcanes que dan fertilidad a las tierras guatemaltecas y que son un símbolo de la fortaleza y persistencia del pueblo guatemalteco. La sede principal se estableció en la zona 10 de la ciudad de Guatemala, con un local físico de venta y consumo, así como una plataforma de comercio electrónico para llegar a clientes en todo el país. El equipo de estudiantes, ahora socios de la empresa, se distribuyó las áreas de responsabilidad según sus fortalezas: finanzas, mercadotecnia, ventas, producción, recursos humanos, logística de compras y atención al cliente.</p>
+      <div class="about-stats">
+       <div class="stat">
+        <div class="stat-number">
+         15+
+        </div>
+        <div class="stat-label">
+         Años de Experiencia
+        </div>
+       </div>
+       <div class="stat">
+        <div class="stat-number">
+         50K+
+        </div>
+        <div class="stat-label">
+         Clientes Satisfechos
+        </div>
+       </div>
+       <div class="stat">
+        <div class="stat-number">
+         25+
+        </div>
+        <div class="stat-label">
+         Orígenes de Café
+        </div>
+       </div>
+       <div class="stat">
+        <div class="stat-number">
+         100%
+        </div>
+        <div class="stat-label">
+         Calidad Garantizada
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="carousel-container" id="carouselContainer">
+      <div class="carousel-slide active">
+       <img src="https://raw.githubusercontent.com/celes-180/vulkano_imagenes/refs/heads/main/IMG-20260508-WA0020.jpg" alt="">
+      </div>
+      <div class="carousel-slide">
+       <img src="https://github.com/celes-180/vulkano_imagenes/blob/main/IMG-20260208-WA0018.jpg?raw=true" alt="">
+      </div>
+      <div class="carousel-slide">
+       <img src="https://github.com/celes-180/vulkano_imagenes/blob/main/IMG-20260208-WA0017.jpg?raw=true" alt="">
+      </div>
+      <div class="carousel-slide">
+       <img src="https://github.com/celes-180/vulkano_imagenes/blob/main/IMG-20260208-WA0015.jpg?raw=true" alt="">
+      </div>
+      <div class="carousel-slide active">
+       <img src="https://github.com/celes-180/vulkano_imagenes/blob/main/1000031922.jpg?raw=true" alt="">
+      </div>
+      <button class="carousel-arrow prev" onclick="prevSlide()">❮</button> <button class="carousel-arrow next" onclick="nextSlide()">❯</button>
+      <div class="carousel-controls" id="carouselControls"></div>
+     </div>
+    </div>
+   </section><!-- Valores --> <!-- Valores -->
+   <section class="values-section">
+    <h2 class="section-title">Nuestros Valores</h2>
+    <div class="values-grid">
+     <div class="value-card">
+      <div class="value-card-inner">
+       <div class="value-card-front">
+        <div class="value-icon">
+         <img src="https://noticias-gt.laiglesiadejesucristo.org/download/5924218853709040134" alt="">
+        </div>
+        <h4>Patriotismo</h4>
+        <p>Honrar la historia.</p>
+       </div>
+       <div class="value-card-back">
+        <h4 style="margin-bottom: 1rem;"> Patriotismo</h4>
+        <p>Honrar la historia, la cultura y la identidad guatemalteca en cada aspecto del negocio.</p>
+       </div>
+      </div>
+     </div>
+     <div class="value-card">
+      <div class="value-card-inner">
+       <div class="value-card-front">
+        <div class="value-icon">
+         <img src="https://quecafe.info/wp-content/uploads/2019/02/Cata-1024x683.png" alt="">
+        </div>
+        <h4> Calidad</h4>
+        <p>Excelencia en todos los procesos.</p>
+       </div>
+       <div class="value-card-back">
+        <h4 style="margin-bottom: 1rem;"> Calidad</h4>
+        <p>Comprometernos con la excelencia en todos los procesos, desde la selección de granos hasta la preparación de cada taza.</p>
+       </div>
+      </div>
+     </div>
+     <div class="value-card">
+      <div class="value-card-inner">
+       <div class="value-card-front">
+        <div class="value-icon">
+         <img src="https://perfectdailygrind.com/es/wp-content/uploads/sites/2/2021/01/Educacio%CC%81n-FB-Thumbnail.jpg" alt="">
+        </div>
+        <h4>Educación</h4>
+        <p>Compartir el conocimiento.</p>
+       </div>
+       <div class="value-card-back">
+        <h4 style="margin-bottom: 1rem;">Educación</h4>
+        <p>Compartir el conocimiento sobre la historia cafetalera de Guatemala.</p>
+       </div>
+      </div>
+     </div>
+     <div class="value-card">
+      <div class="value-card-inner">
+       <div class="value-card-front">
+        <div class="value-icon">
+         <img src="https://perfectdailygrind.com/es/wp-content/uploads/sites/2/2019/11/image012-e1472409269417.jpg" alt="">
+        </div>
+        <h4>Sostenibilidad</h4>
+        <p>Promover prácticas agrícolas.</p>
+       </div>
+       <div class="value-card-back">
+        <h4 style="margin-bottom: 1rem;">Sostenibilidad</h4>
+        <p>Promover prácticas agrícolas responsables que cuiden el medio ambiente.</p>
+       </div>
+      </div>
+     </div>
+     <div class="value-card">
+      <div class="value-card-inner">
+       <div class="value-card-front">
+        <div class="value-icon">
+         <img src="https://lh3.googleusercontent.com/proxy/Qt7M3HC09X0_QnqKDGnwlQqNFC8_IsujyPICfIXMpI1P-9c2m8j7JaJZoBL0UKbiipCwTQ3MHiGCqkHPtqlKJL1bbvN_BE1uK89k2PScifjPx2epHF3tOKPMOVFA" alt="">
+        </div>
+        <h4>Respeto</h4>
+        <p>Valorar el trabajo.</p>
+       </div>
+       <div class="value-card-back">
+        <h4 style="margin-bottom: 1rem;">Respeto</h4>
+        <p>Valorar el trabajo, la experiencia y la cultura de los productores, el personal de la empresa, los clientes y los socios fundadores. </p>
+       </div>
+      </div>
+     </div>
+     <div class="value-card">
+      <div class="value-card-inner">
+       <div class="value-card-front">
+        <div class="value-icon">
+         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBn4vi66yoeNTMt6ySi_wYxadqvPI1jjvWHw&s" alt="">
+        </div>
+        <h4>Innovación</h4>
+        <p> Cambios del mercado.</p>
+       </div>
+       <div class="value-card-back">
+        <h4 style="margin-bottom: 1rem;">Innovación</h4>
+        <p>Buscar constantemente nuevas formas de mejorar nuestros productos, servicios y procesos.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Newsletter -->
+   <section class="newsletter-section">
+    <div class="newsletter-content">
+     <h2>Suscríbete a Nuestra Pagina</h2>
+     <p>Recibe las mejores ofertas, recetas exclusivas y novedades del mundo del café directamente en tu correo.</p>
+     <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)"><input type="email" placeholder="Tu correo electrónico" required> <button type="submit">Suscribirse</button>
+     </form>
+    </div>
+   </section><!-- Footer -->
+   <footer>
+    <div class="footer-content">
+     <div class="footer-section">
+      <h5>VULKANO CAFÉ</h5>
+      <p>La pasión por el café de excelencia en cada taza.</p>
+     </div>
+     <div class="footer-section">
+      <h5>Enlaces Rápidos</h5><a href="#inicio">Inicio</a><br><a href="#productos">Productos</a><br><a href="#caracteres">Características</a><br><a href="#contacto">Contacto</a>
+     </div>
+     <div class="footer-section">
+      <h5>Contacto</h5>
+      <p>📧 contacto@vulkanocafe.com</p>
+      <p>📱 +34 XXX XXX XXX</p>
+      <p>📍 Calle del Café, 123</p>
+     </div>
+     <div class="footer-section">
+      <h5>Síguenos</h5><a href="#instagram">Instagram</a><br><a href="#facebook">Facebook</a><br><a href="#twitter">Twitter</a>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>© 2026 Vulkano Café. Todos los derechos reservados.</p>
+     <p style="margin-top: 0.5rem; font-size: 0.85rem;">Pasión por el café desde el origen hasta tu taza</p>
+    </div>
+   </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const totalSlides = slides.length;
+
+    /* EMAIL JS */
+    emailjs.init("TU_PUBLIC_KEY");
+
+    /* INICIAR CARRUSEL */
+    function initCarousel() {
+
+      const controls = document.getElementById('carouselControls');
+
+      for (let i = 0; i < totalSlides; i++) {
+
+        const dot = document.createElement('div');
+
+        dot.className =
+        'carousel-dot' + (i === 0 ? ' active' : '');
+
+        dot.onclick = () => goToSlide(i);
+
+        controls.appendChild(dot);
+      }
+    }
+
+    /* MOSTRAR SLIDE */
+    function showSlide(n) {
+
+      slides.forEach((slide, index) => {
+
+        slide.classList.toggle('active', index === n);
+
+      });
+
+      document.querySelectorAll('.carousel-dot')
+      .forEach((dot, index) => {
+
+        dot.classList.toggle('active', index === n);
+
+      });
+    }
+
+    /* SIGUIENTE */
+    function nextSlide() {
+
+      currentSlide =
+      (currentSlide + 1) % totalSlides;
+
+      showSlide(currentSlide);
+    }
+
+    /* ANTERIOR */
+    function prevSlide() {
+
+      currentSlide =
+      (currentSlide - 1 + totalSlides) % totalSlides;
+
+      showSlide(currentSlide);
+    }
+
+    /* IR A SLIDE */
+    function goToSlide(n) {
+
+      currentSlide = n;
+
+      showSlide(currentSlide);
+    }
+
+    /* SCROLL SUAVE */
+    function smoothScroll(sectionId) {
+
+      const element =
+      document.getElementById(sectionId);
+
+      if (element) {
+
+        element.scrollIntoView({
+          behavior: 'smooth'
+        });
+
+      }
+    }
+
+    /* NEWSLETTER */
+    function handleNewsletterSubmit(event) {
+
+      event.preventDefault();
+
+      const input =
+      event.target.querySelector('input[type="email"]');
+
+      const email = input.value;
+
+      emailjs.send(
+
+        "TU_SERVICE_ID",
+        "TU_TEMPLATE_ID",
+
+        {
+          user_email: email
+        }
+
+      )
+
+      .then(function () {
+
+        alert("✅ Te suscribiste a la página de VULKANO");
+
+        input.value = "";
+
+      })
+
+      .catch(function (error) {
+
+        alert("❌ Error al enviar");
+
+        console.log(error);
+
+      });
+
+    }
+
+    /* INICIALIZAR */
+    initCarousel();
+
+    /* CONFIGURACIÓN */
+    const defaultConfig = {
+
+      company_tagline:
+      "La Pasión del Café en Cada Taza",
+
+      hero_subtitle:
+      "Café Premium para Paladares Exigentes",
+
+      products_title:
+      "Nuestros Productos Premium",
+
+      cta_text:
+      "Descubre Nuestros Productos"
+
+    };
+
+    let config = { ...defaultConfig };
+
+    window.elementSdk.init({
+
+      defaultConfig,
+
+      onConfigChange: async (newConfig) => {
+
+        config = newConfig;
+
+        if (config.company_tagline) {
+
+          document.querySelector('.logo')
+          .textContent = config.company_tagline;
+
+        }
+
+        if (config.hero_subtitle) {
+
+          document.getElementById('hero-subtitle')
+          .textContent = config.hero_subtitle;
+
+        }
+
+        if (config.products_title) {
+
+          document.getElementById('products-title')
+          .textContent = config.products_title;
+
+        }
+
+        if (config.cta_text) {
+
+          document.getElementById('cta-text')
+          .textContent = config.cta_text;
+
+        }
+      },
+
+      mapToCapabilities: (config) => ({
+
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+
+      }),
+
+      mapToEditPanelValues: (config) => new Map([
+
+        [
+          "company_tagline",
+          config.company_tagline ||
+          defaultConfig.company_tagline
+        ],
+
+        [
+          "hero_subtitle",
+          config.hero_subtitle ||
+          defaultConfig.hero_subtitle
+        ],
+
+        [
+          "products_title",
+          config.products_title ||
+          defaultConfig.products_title
+        ],
+
+        [
+          "cta_text",
+          config.cta_text ||
+          defaultConfig.cta_text
+        ]
+
+      ])
+
+    });
+
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f05c125475dccf5',t:'MTc3Njg3MjcxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
